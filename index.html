@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>قصر السلام</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" rel="stylesheet" />
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+:root{
+  --primary:#FEA116;
+  --dark:#0F172B;
+  --card:#151c36;
+}
+
+/* ===== المنيو ===== */
+.qasr-menu{
+  background:linear-gradient(180deg,#0F172B,#0b1228);
+  padding:40px 15px;
+  font-family:"Cairo",sans-serif;
+}
+
+/* ===== الفلاتر ===== */
+.qasr-filters{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  margin-bottom:35px;
+}
+.qasr-filters button{
+  background:transparent;
+  border:1px solid var(--primary);
+  color:var(--primary);
+  padding:10px 22px;
+  border-radius:30px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.35s;
+}
+.qasr-filters button.active,
+.qasr-filters button:hover{
+  background:var(--primary);
+  color:#000;
+}
+
+/* ===== الكروت ===== */
+.qasr-items{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:25px;
+}
+
+.qasr-card{
+  background:var(--card);
+  border-radius:22px;
+  overflow:hidden;
+  cursor:pointer;
+  position:relative;
+  transition:.4s;
+}
+.qasr-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.7));
+}
+.qasr-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 15px 40px rgba(0,0,0,.6);
+}
+
+.qasr-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  filter:contrast(1.1) saturate(1.2);
+}
+
+.qasr-card h4{
+  position:relative;
+  z-index:2;
+  margin:15px 15px 5px;
+  color:#fff;
+  font-size:17px;
+  font-weight:700;
+}
+.qasr-card span{
+  position:relative;
+  z-index:2;
+  margin:0 15px 15px;
+  display:block;
+  color:var(--primary);
+  font-size:16px;
+  font-weight:800;
+}
+
+/* ===== المودال ===== */
+.qasr-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.qasr-modal-box{
+  background:linear-gradient(180deg,#151c36,#0F172B);
+  width:95%;
+  max-width:450px;
+  border-radius:25px;
+  padding:25px;
+  text-align:center;
+  animation:zoom .4s ease;
+}
+
+@keyframes zoom{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.qasr-modal-box img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:18px;
+  margin-bottom:15px;
+}
+
+.qasr-modal-box h3{
+  color:var(--primary);
+  font-size:24px;
+  margin-bottom:8px;
+}
+.qasr-modal-box p{
+  color:#ccc;
+  margin-bottom:15px;
+}
+
+/* ===== الأحجام ===== */
+.qasr-sizes button{
+  margin:5px;
+  padding:8px 18px;
+  border-radius:20px;
+  background:transparent;
+  border:1px solid #666;
+  color:#fff;
+  cursor:pointer;
+  transition:.3s;
+}
+.qasr-sizes button.active,
+.qasr-sizes button:hover{
+  background:var(--primary);
+  color:#000;
+  border-color:var(--primary);
+}
+
+/* ===== السعر ===== */
+.qasr-price{
+  font-size:26px;
+  font-weight:900;
+  color:var(--primary);
+  margin:15px 0;
+}
+
+/* ===== زر الطلب ===== */
+.qasr-close{
+  width:100%;
+  padding:14px;
+  border:none;
+  background:linear-gradient(135deg,#FEA116,#ffb84d);
+  color:#000;
+  font-size:18px;
+  font-weight:900;
+  border-radius:15px;
+  cursor:pointer;
+}
+.qasr-x{
+  position:absolute;
+  top:12px;
+  right:12px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:none;
+  background:rgba(0,0,0,.6);
+  color:var(--primary);
+  font-size:26px;
+  font-weight:900;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.3s;
+  z-index:5;
+}
+.qasr-x:hover{
+  background:var(--primary);
+  color:#000;
+}
+.qasr-modal-box{
+  position:relative;
+}
+</style>
+</head>
+<body>
+    <div class="container-fluid bg-white p-0">
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <div class="container-fluid p-0">
+            <div class="container position-relative p-0">
+                <nav class="navbar navbar-expand-lg navbar-dark bg-dark p-3 py-lg-0">
+                    <a href="" class="navbar-brand p-0">
+                        <h1 class="text-primary m-0"><i class="fa fa-utensils me-3"></i>قصر السلام</h1>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                        <span class="fa fa-bars"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+                        <div class="navbar-nav ms-auto py-0 pe-4">
+                            </div>
+                        </div>
+                       <a href="tel:+2012896186" class="btn btn-primary py-2 px-4">
+    <i class="fa fa-phone-alt me-2"></i> اطلب الان
+</a>
+                    </div>
+                </nav>
+            </div>
+            <div class="container-fluid py-5 bg-dark hero-header mb-5">
+                <div class="container my-5 py-5">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-6 text-center text-lg-start">
+                           <h1 class="display-3 text-white animated slideInLeft">
+  <span style="color: #f19710; font-size: 8rem; font-weight: 800;">قصر السلام</span>
+<br>للمشويات الفاخرة</h1>
+                            <p class="text-white animated slideInLeft mb-4 pb-2">نقدم لكم اشهي انواع المشويات المحضرة بعنايه فائقه وتوابل خاصه لتجربة تذوق لا تنسي</p>
+                            <a href="#qasr-menu" class="btn btn-primary py-sm-3 px-sm-5 me-3 animated slideInLeft"> عرض المنيو</a>
+                        </div>
+                        <div class="col-lg-6 text-center text-lg-end overflow-hidden">
+                            <img class="img-fluid" src="img/hero.png" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+<section class="qasr-menu" id="qasr-menu">
+  <div class="qasr-filters" id="qasrFilters"></div>
+  <div class="qasr-items" id="qasrItems"></div>
+  <!-- MODAL -->
+  <div class="qasr-modal" id="qasrModal">
+    <div class="qasr-modal-box">
+      <button class="qasr-x" onclick="qasrClose()">×</button>
+      <img id="qasrModalImg">
+      <h3 id="qasrModalTitle"></h3>
+      <p id="qasrModalDesc">طبق مشويات فاخر مُعد بأجود الخامات</p>
+      <div class="qasr-sizes" id="qasrSizes"></div>
+      <div class="qasr-price" id="qasrPrice"></div>
+      <a href="tel:01289696186">
+        <button class="qasr-close">اطلب الآن 🔥</button>
+      </a>
+    </div>
+  </div>
+</section>
+       <!-- Footer Start -->
+<div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="row g-5">
+            <!-- الخدمات -->
+            <div class="col-lg-3 col-md-6">
+                <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">الخدمات</h4>
+                <a class="btn btn-link" href="#contact">اتصل بنا</a>
+                <a class="btn btn-link" href="#qasr-menu">قائمة الطعام</a>
+                <a class="btn btn-link" href="https://maps.app.goo.gl/eq5DDnMrnW89oaYy5" target="_blank">خريطة الموقع</a>
+            </div>
+            <!-- التواصل -->
+            <div class="col-lg-3 col-md-6">
+                <h4 id="contact" class="section-title ff-secondary text-start text-primary fw-normal mb-4">التواصل</h4>
+                <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>مدينه السادات - المنطقه الثامنه - امام محكمه الاسره</p>
+                <p class="mb-2"><i class="fa fa-phone-alt me-3"></i><a href="tel:01289696186" style="color:white;">للاوردرات : 01289696186</a></p>
+                <p class="mb-2"><i class="fa fa-phone-alt me-3"></i><a href="tel:01020081801" style="color:white;">للاوردرات : 01020081180</a></p>
+                <p class="mb-2"><i class="fa fa-phone-alt me-3"></i><a href="tel:01034338890" style="color:white;">للحجز في الصاله: 01034338890</a></p>
+                <div class="d-flex pt-2">
+                    <a class="btn btn-outline-light btn-social me-2" href="https://www.facebook.com/share/1DsHAoxL9Y/" target="_blank">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a class="btn btn-outline-light btn-social me-2" href="https://www.instagram.com/kasrel.sallam?igsh=Znlva2xzem93bWpq" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a class="btn btn-outline-light btn-social" href="https://www.youtube.com/" target="_blank">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- مواعيد العمل -->
+            <div class="col-lg-3 col-md-6">
+                <h4 class="section-title ff-secondary text-start text-primary fw-normal mb-4">مواعيد العمل</h4>
+                <p class="text-light mb-1">اجميع ايام الاسبوع : 24 ساعة</p>
+            </div>
+    <!-- حقوق النشر -->
+<div class="container-fluid bg-dark text-light py-3">
+    <div class="text-center">
+        &copy; 2026 قصر السلام, جميع الحقوق محفوظة
+    </div>
+</div>
+<!-- Footer End -->
+<script>
+const qasrData = {
+"الدجاج":[
+ {name:"دجاج تكا فحم",img:"img/chicken-tikka.jpg",sizes:{ربع:85,نص:170,فرخة:340}},
+ {name:"دجاج شيش فحم",img:"img/chicken-shish-grill.jpg",sizes:{ربع:85,نص:170,فرخة:340}},
+ {name:"دجاج شواية",img:"img/grilled-chicken.jpg",sizes:{ربع:85,نص:170,فرخة:340}},
+ {name:"دجاج شيش طاووق",img:"img/shish-tawook.jpg",sizes:{ربع:110,نص:220,فرخة:440}},
+ {name:"دجاج بانية",img:"img/fried-chicken.jpg",sizes:{ربع:100,نص:200,فرخة:400}},
+ {name:"دجاج مخلية فحم",img:"img/grilled-chicken-breast.jpg",sizes:{ربع:100,نص:200,فرخة:400}},
+ {name:"دجاج حمام كداب",img:"img/fake-pigeon-chicken.jpg",sizes:{ربع:100,نص:200,فرخة:400}},
+ {name:"فرد حمام",img:"img/pigeon.jpg",price:160}
+],
+"اللحوم":[
+ {name:"كفتة ضاني",img:"img/kofta-lamb.jpg",sizes:{ربع:130,ثلث:175,نص:260,كيلو:520}},
+ {name:"كفتة كندوز",img:"img/kofta-beef.jpg",sizes:{ربع:120,ثلث:160,نص:240,كيلو:480}},
+ {name:"طرب ضاني",img:"img/tarb.jpg",sizes:{ربع:215,ثلث:320,نص:425,كيلو:850}},
+ {name:"كباب ضاني",img:"img/kebab-lamb.jpg",sizes:{ربع:112,ثلث:370,نص:550,كيلو:1100}},
+ {name:"ريش ضاني",img:"img/lamb-chops.jpg",sizes:{ثلث:365,نص:550,كيلو:1100     }},
+ {name:"مشكل كباب وكفتة",img:"img/mixed-grill.jpg",sizes:{ربع:200,ثلث:300,نص:400,كيلو:800}},
+ {name:"كبدة ضاني",img:"img/lamb-liver.jpg",sizes:{ربع:200,ثلث:265,نص:400,كيلو:800}},
+ {name:"كباب بتلو",img:"img/veal-kebab.jpg",sizes:{ربع:245,ثلث:370,نص:490,كيلو:980}},
+ {name:"لحم ستيك مشوي",img:"img/grilled-steak.jpg",sizes:{ربع:200,ثلث:265,نص:400,كيلو:800}},
+ {name:"شيش طاووق لحم",img:"img/meat-shish.jpg",sizes:{ربع:200,ثلث:270,نص:400,كيلو:800}}
+],
+"الوجبات الرئيسية":[
+ {name:"ميكس جريل( ربع فرخة -ثمن كفته - ثمن كباب - ثمن طرب - ثمن شيش طاووق)",img:"img/mixed-meal.jpg",price:450},
+ {name:"ميكس قصر السلام العائلي (نص فرخه - نص كفته - نص كباب - ربع طرب - ربع شيش) ",img:"img/family-meal.jpg",price:1300},
+ {name:"وجبة القصر (ربع فرخه - ثمن كفته - ارز - السلطه والعيش) ",img:"img/qasr-meal.jpg",price:185},
+ {name:"وجبة كرسبي القصر( ثلاث قطع كرسبي - ارز بسمتى - السلطه والعيش + بطاطس بونفريت)",img:"img/crispy-meal.jpg",price:150},
+ {name:"وجبة بانية (ثلاث قطع بانيه - ارز بسمتى - السلطه والعيش + بطاطس بونفريت) ",img:"img/fried-meal.jpg",price:150},
+ {name:"وجبة الحمام ( فرد حمام محشي - ربع فرخه - ثمن كفته - ارز بسمتى)",img:"img/pigeon-meal.jpg",price:345},
+ {name:"وجبة ربع فراخ (ربع فراخ - الارز والخضار - السلطه و العيش) ",img:"img/quarter-chicken-meal.jpg",price:130},
+ {name:"وجبة ربع فراخ صدر (ربع فراخ - الارز والخضار - السلطه و العيش)  ",img:"img/quarter-chicken-breast-meal.jpg",price:140},
+ {name:"وجبة نصف دجاج (نص فراخ - الارز والخضار - السلطه و العيش)",img:"img/half-chicken-meal.jpg",price:220},
+ {name:"موزة ضاني",img:"img/lamb-shank.jpg",price:500},
+ {name:"موزة بتلو",img:"img/veal-shank.jpg",price:480},
+ {name:"وجبة القصر صدر",img:"img/qasr-breast-meal.jpg",price:190},
+ {name:"وجبة ربع فراخ صدر على الفحم",img:"img/grilled-breast-meal.jpg",price:140}
+],
+"الشوربة":[
+ {name:"شوربة لسان عصفور",img:"img/orzo-soup.jpg",price:20},
+ {name:"شوربة فراخ كريمي",img:"img/creamy-chicken-soup.jpg",price:60},
+ {name:"شوربة مشروم كريمي",img:"img/mushroom-soup.jpg",price:60},
+ {name:"شوربة كوارع",img:"img/cow-feet-soup.jpg",price:60},
+ {name:"شوربة حمام",img:"img/pigeon-soup.jpg",price:70}
+],
+"طواجن القصر":[
+  {name:"طاجن لحم بالخضار + أرز ( باميه او فاصوليا او مشكل او بطاطس)",img:"img/meat-tagine.jpg",price:250},
+  {name:"طاجن كباب حلة + أرز",img:"img/kebab-tagine.jpg",price:250},
+  {name:"طاجن كوارع + أرز",img:"img/cow-feet-tagine.jpg",price:240},
+  {name:"طاجن عكاوي + أرز",img:"img/akkawy-tagine.jpg",price:240},
+  {name:"طاجن كوارع + ورق عنب",img:"img/okra-tagine.jpg",price:250},
+  {name:"طاجن بامية سادة",img:"img/beans-tagine.jpg",price:40},
+  {name:"طاجن فاصوليا سادة",img:"img/molokhia-tagine.jpg",price:30},
+  {name:"طاجن ملوخية",img:"img/mixed-mo-tagine.jpg",price:40},
+  {name:"طاجن خضار مشكل",img:"img/mixed-vegetables-tagine.jpg",price:25}
+],
+"الكريب":[
+  {name:"كريب فاهيتا",img:"img/fajita-crepe.jpg",price:80},
+  {name:"كريب كرسبي",img:"img/crispy-crepe.jpg",price:80},
+  {name:"كريب شيش",img:"img/shish-crepe.jpg",price:80},
+  {name:"تشيكن ميكس",img:"img/zinger-crepe.jpg",price:80},
+  {name:"كريب زنجر",img:"img/zi-crepe.jpg",price:80},
+  {name:"كريب كفتة",img:"img/kofta-crepe.jpg",price:80},
+  {name:"كريب برجر",img:"img/burger-crepe.jpg",price:70},
+  {name:"كريب بطاطس",img:"img/potato-crepe.jpg",price:60},
+  {name:"كريب مكس جبن",img:"img/cheese-pressed-crepe.jpg",price:80},
+  {name:"كريب موزاريلا",img:"img/mozzarella-crepe.jpg",price:80},
+  {name:"كريب كبدة",img:"img/liver-crepe.jpg",price:70},
+  {name:"كريب نوتيلا",img:"img/nutella-crepe.jpg",price:50},
+  {name:"كريب نوتيلا موز",img:"img/nutella-banana-crepe.jpg",price:60},
+  {name:"كريب قصر السلام",img:"img/qasr-crepe.jpg",price:85},
+  {name:"إضافة جبن",img:"img/cheese-add.jpg",price:10},
+  {name:"إضافة بطاطس",img:"img/potato-add.jpg",price:10},
+  {name:"إضافة موزاريلا",img:"img/mozzarella-add.jpg",price:10},
+  {name:"باكت بطاطس",img:"img/potato-packet.jpg",price:15}
+],
+"الأرز والمكرونة":[
+  {name:"أرز معمر",img:"img/rice.jpg",price:40},
+  {name:"أرز بسمتي",img:"img/basmati-rice.jpg",price:40},
+  {name:"أرز بالشعرية",img:"img/bechamel.jpg",price:25},
+  {name:"أرز بسمتي بالمكسرات",img:"img/negressco.jpg",price:45},
+  {name:"طبق ورق عنب",img:"img/grape-leaves.jpg",price:60},
+  {name:"مكرونة بشاميل",img:"img/mac-bechamel.jpg",price:50},
+  {name:"مكرونة نجرسكو",img:"img/mac-negressco.jpg",price:50},
+  {name:"مكرونة لحمة",img:"img/mac-meat.jpg",price:70},
+  {name:"مكرونة فراخ",img:"img/mac-chicken.jpg",price:70},
+  {name:"مكرونة وايت صوص",img:"img/mac-white-sauce.jpg",price:70},
+  {name:"مكرونة صوص أحمر سادة",img:"img/mac-red-sauce.jpg",price:50},
+  {name:"اسباجيتي لحم",img:"img/spaghetti-meat.jpg",price:70},
+  {name:"ميكس محاشي",img:"img/stuffed-vegetables-mix.jpg",price:60}
+],
+"السلطات":[
+  {name:"سلطة طحينة",img:"img/tahina.jpg",price:20},
+  {name:"سلطة بلدي",img:"img/baladi-salad.jpg",price:20},
+  {name:"بابا غنوج",img:"img/baba-ghanoush.jpg",price:20},
+  {name:"طماطم متبلة",img:"img/tomato-salad.jpg",price:20},
+  {name:"سلطة كولسلو",img:"img/coleslaw.jpg",price:20}
+],
+"الساندوتشات":[
+  {name:"بطاطس",img:"img/potato-sandwich.jpg",sizes:{صاج:25}},
+  {name:"حواوشي بلدي",img:"img/gawashy-baladi.jpg",sizes:{بلدى:35}},
+  {name:"كفتة",img:"img/kofta-sandwich.jpg",sizes:{فينو:665,بلدى:40}},
+  {name:"كبدة اسكندراني",img:"img/liver-sandwich.jpg",sizes:{فينو:45,بلدى:30}},
+  {name:"شيش طاووق",img:"img/shish-tawook-sandwich.jpg",sizes:{بلدى:60}}
+],
+"الولائم والمناسبات":[
+  {name:"صينية العائلة الكبيرة ( كيلو كفته - فرخه ونص شيش - 3/4 كباب - ربع طرب - ثلاثه ارز معمر - اتنين ملوخيه السلاطات والعيش)",img:"img/large-family-tray.jpg",price:2350},
+  {name:" صينية العائلة الوسط(نص كفته - فرخه شيش - ثلث كباب - ربع طرب - ارز معمر - اتنين ملوخيه - السلاطات و العيش)  ",img:"img/medium-family-tray.jpg",price:1300},
+  {name:"ميكس قصر السلام العائلي (نص فرخه - نص كفته - نص كباب - ربع طرب - ربع شيش - ارز معمر - اتنين ملوخيه - السلاطات) ",img:"img/family-mixed-tray.jpg",price:1300}
+]
+};
+// ===== ضبط الفلاتر والـ Modal =====
+const filters=document.getElementById("qasrFilters");
+const items=document.getElementById("qasrItems");
+
+Object.keys(qasrData).forEach((cat,i)=>{
+ let b=document.createElement("button");
+ b.textContent=cat;
+ if(i===0)b.classList.add("active");
+ b.onclick=()=>loadCat(cat,b);
+ filters.appendChild(b);
+});
+loadCat(Object.keys(qasrData)[0],filters.children[0]);
+function loadCat(cat, btn){
+  document.querySelectorAll("#qasrFilters button")
+    .forEach(b => b.classList.remove("active"));
+
+  btn.classList.add("active");
+  items.innerHTML = "";
+
+  qasrData[cat].forEach(it => {
+    let d = document.createElement("div");
+    d.className = "qasr-card";
+    d.innerHTML = `
+      <img src="${it.img}" alt="${it.name}">
+      <h4>${it.name}</h4>
+      <span>${it.price ? it.price + " جنيه" : "اختر الحجم"}</span>
+    `;
+    d.onclick = () => openItem(it);
+    items.appendChild(d);
+  });
+}
+
+const qasrModal = document.getElementById("qasrModal");
+const qasrModalImg = document.getElementById("qasrModalImg");
+const qasrModalTitle = document.getElementById("qasrModalTitle");
+const qasrModalDesc = document.getElementById("qasrModalDesc");
+const qasrSizes = document.getElementById("qasrSizes");
+const qasrPrice = document.getElementById("qasrPrice");
+
+function openItem(it){
+  qasrModal.style.display = "flex";
+  qasrModalImg.src = it.img;
+  qasrModalTitle.textContent = it.name;
+  qasrModalDesc.textContent = "طبق شهي مُعد بعناية";
+  qasrSizes.innerHTML = "";
+
+  if(it.sizes){
+    Object.keys(it.sizes).forEach((s, i) => {
+      let b = document.createElement("button");
+      b.textContent = s;
+
+      if(i === 0){
+        b.classList.add("active");
+        qasrPrice.textContent = it.sizes[s] + " جنيه";
+      }
+
+      b.onclick = () => {
+        document.querySelectorAll(".qasr-sizes button")
+          .forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        qasrPrice.textContent = it.sizes[s] + " جنيه";
+      };
+
+      qasrSizes.appendChild(b);
+    });
+  } else {
+    qasrPrice.textContent = it.price + " جنيه";
+  }
+}
+function qasrClose(){
+  document.getElementById("qasrModal").style.display = "none";
+}
+</script>
+<!-- Back to Top -->
+<a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>  
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/tempusdominus/js/moment.min.js"></script>
+    <script src="lib/tempusdominus/js/moment-timezone.min.js"></script>
+    <script src="lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
